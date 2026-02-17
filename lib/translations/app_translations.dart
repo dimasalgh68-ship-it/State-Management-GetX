@@ -1,0 +1,55 @@
+import 'package:get/get.dart';
+
+class AppTranslations extends Translations {
+  @override
+  Map<String, Map<String, String>> get keys => {
+    'en_US': {
+      'hello': 'Hello',
+      'welcome': 'Welcome to GetX',
+      'change_language': 'Change Language',
+      'greeting': 'Hello @name, you have @count messages',
+      'home': 'Home',
+      'settings': 'Settings',
+      'profile': 'Profile',
+      'logout': 'Logout',
+      'dark_mode': 'Dark Mode',
+      'light_mode': 'Light Mode',
+      'language': 'Language',
+      'english': 'English',
+      'indonesian': 'Indonesian',
+      'spanish': 'Spanish',
+    },
+    'id_ID': {
+      'hello': 'Halo',
+      'welcome': 'Selamat datang di GetX',
+      'change_language': 'Ganti Bahasa',
+      'greeting': 'Halo @name, Anda punya @count pesan',
+      'home': 'Beranda',
+      'settings': 'Pengaturan',
+      'profile': 'Profil',
+      'logout': 'Keluar',
+      'dark_mode': 'Mode Gelap',
+      'light_mode': 'Mode Terang',
+      'language': 'Bahasa',
+      'english': 'Inggris',
+      'indonesian': 'Indonesia',
+      'spanish': 'Spanyol',
+    },
+    'es_ES': {
+      'hello': 'Hola',
+      'welcome': 'Bienvenido a GetX',
+      'change_language': 'Cambiar idioma',
+      'greeting': 'Hola @name, tienes @count mensajes',
+      'home': 'Inicio',
+      'settings': 'Configuración',
+      'profile': 'Perfil',
+      'logout': 'Cerrar sesión',
+      'dark_mode': 'Modo oscuro',
+      'light_mode': 'Modo claro',
+      'language': 'Idioma',
+      'english': 'Inglés',
+      'indonesian': 'Indonesio',
+      'spanish': 'Español',
+    },
+  };
+}
