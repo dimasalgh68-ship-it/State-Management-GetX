@@ -229,7 +229,7 @@ class SnackbarDialogPage extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
       boxShadows: [
         BoxShadow(
-          color: Colors.cyan.withOpacity(0.5),
+          color: Colors.cyan.withValues(alpha: 0.5),
           spreadRadius: 2,
           blurRadius: 10,
           offset: const Offset(0, 3),
@@ -465,7 +465,7 @@ class SnackbarDialogPage extends StatelessWidget {
               width: 50,
               height: 5,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.5),
+                color: Colors.white.withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(10),
               ),
             ),
