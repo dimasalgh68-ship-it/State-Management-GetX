@@ -1,20 +1,9 @@
 # 🎬 Video Narration Scripts - GetX State Management
 
-Teks narasi lengkap dan detail untuk video tutorial GetX (Video 72-94).
-
-**Format Setiap Video:**
-- ⏱️ Durasi Target
-- 🎯 Learning Objectives
-- 📝 Script Lengkap dengan Timing
-- 💻 Demo Steps
-- 🎨 Visual Cues
-- 📌 Key Points
-
----
+Teks narasi lengkap
 
 ## 📹 Video 72 - State Management GetX
 
-**⏱️ Durasi:** 12-15 menit  
 **🎯 Objectives:** Memahami konsep dasar GetX dan setup awal
 
 ### 📝 Script
