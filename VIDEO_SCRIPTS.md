@@ -1,790 +1,1268 @@
-# Video Narration Scripts - GetX State Management
+# 🎬 Video Narration Scripts - GetX State Management
 
-Teks narasi lengkap untuk video tutorial GetX (Video 72-94).
+Teks narasi lengkap dan detail untuk video tutorial GetX (Video 72-94).
+
+**Format Setiap Video:**
+- ⏱️ Durasi Target
+- 🎯 Learning Objectives
+- 📝 Script Lengkap dengan Timing
+- 💻 Demo Steps
+- 🎨 Visual Cues
+- 📌 Key Points
 
 ---
 
 ## 📹 Video 72 - State Management GetX
 
-### Opening
-"Halo semuanya! Selamat datang di tutorial GetX State Management. Di video ini, kita akan memulai perjalanan belajar GetX, salah satu package state management paling populer di Flutter."
+**⏱️ Durasi:** 12-15 menit  
+**🎯 Objectives:** Memahami konsep dasar GetX dan setup awal
 
-### Introduction
-"GetX adalah package all-in-one yang menyediakan state management, dependency injection, dan route management dalam satu package. Yang membuatnya spesial adalah performanya yang sangat cepat dan syntax yang sangat simple."
+### 📝 Script
 
-### Why GetX?
-"Kenapa harus GetX? Pertama, tidak perlu BuildContext untuk navigasi. Kedua, sangat ringan dan cepat. Ketiga, mudah dipelajari. Dan keempat, sudah include banyak fitur dalam satu package."
+**[00:00 - 00:30] Opening & Hook**
 
-### Setup
-"Mari kita mulai dengan setup. Pertama, tambahkan GetX ke pubspec.yaml. Lalu, ganti MaterialApp dengan GetMaterialApp. Sesimple itu!"
+> "Halo semuanya! Selamat datang di tutorial GetX State Management. Pernahkah kalian merasa ribet dengan setState() yang berulang-ulang? Atau bingung passing BuildContext ke mana-mana? Di series ini, kita akan belajar GetX - solusi yang akan membuat hidup kalian sebagai Flutter developer jauh lebih mudah!"
 
-### First Example
-"Sekarang kita buat contoh pertama. Kita akan membuat counter app sederhana menggunakan GetX. Lihat betapa mudahnya!"
+**Visual:** Tampilkan logo GetX, animasi transisi
 
-### Closing
-"Itu dia pengenalan GetX! Di video berikutnya, kita akan explore lebih dalam tentang state management dengan GetX. Jangan lupa like, subscribe, dan nyalakan notifikasi!"
+**[00:30 - 02:00] Introduction to GetX**
+
+> "GetX adalah package all-in-one yang menyediakan tiga hal utama: State Management, Dependency Injection, dan Route Management. Yang membuatnya spesial? Pertama, performanya sangat cepat - bahkan lebih cepat dari Provider. Kedua, syntax-nya sangat simple dan mudah dipahami. Ketiga, ukurannya ringan, hanya sekitar 500KB. Dan keempat, semua fitur sudah include dalam satu package, tidak perlu install banyak dependencies."
+
+**Visual:** 
+- Tampilkan comparison chart: GetX vs Provider vs BLoC
+- Highlight: Performance, Size, Ease of Use
+
+**[02:00 - 03:30] Why Choose GetX?**
+
+> "Kenapa harus GetX? Mari kita lihat beberapa keuntungan utama. Pertama, tidak perlu BuildContext untuk navigasi. Bayangkan, kalian bisa navigate dari controller, dari service, bahkan dari helper function - tanpa perlu pass context. Kedua, reactive programming yang sangat mudah. Cukup tambahkan .obs di variable, dan UI otomatis update. Ketiga, dependency injection yang powerful tapi simple. Dan keempat, built-in features seperti translations, theme management, dan HTTP client."
+
+**Visual:**
+- Code comparison: Navigator.push vs Get.to()
+- Highlight: No context needed!
+
+**[03:30 - 05:00] Setup GetX**
+
+> "Baik, mari kita mulai setup. Pertama, buka pubspec.yaml kalian. Tambahkan get dengan versi terbaru - saat ini 4.6.6. Lalu jalankan flutter pub get."
+
+```yaml
+dependencies:
+  get: ^4.6.6
+```
+
+> "Setelah itu, buka main.dart. Yang perlu kalian lakukan hanya satu: ganti MaterialApp dengan GetMaterialApp. Sesimple itu! Tidak ada setup rumit, tidak ada boilerplate code yang banyak."
+
+**Visual:**
+- Screen recording: Edit pubspec.yaml
+- Terminal: flutter pub get
+- Code: MaterialApp → GetMaterialApp
+
+**[05:00 - 08:00] First Example - Counter App**
+
+> "Sekarang kita buat contoh pertama. Kita akan membuat counter app sederhana menggunakan GetX. Pertama, buat controller. Buat file counter_controller.dart. Controller ini extends GetxController - ini adalah base class untuk semua controller di GetX."
+
+```dart
+class CounterController extends GetxController {
+  var count = 0.obs;  // Observable variable
+  
+  void increment() => count++;
+}
+```
+
+> "Perhatikan variable count. Kita tambahkan .obs di belakangnya. Ini membuat variable menjadi observable - artinya GetX akan track perubahan pada variable ini. Lalu kita buat method increment yang simple."
+
+**Visual:**
+- Split screen: Code editor + explanation
+- Highlight: .obs keyword
+
+> "Sekarang di view, kita inject controller dengan Get.put(), lalu gunakan Obx widget untuk display count. Obx akan otomatis rebuild ketika count berubah. Tidak perlu setState, tidak perlu StreamBuilder, tidak perlu apapun!"
+
+```dart
+class HomePage extends StatelessWidget {
+  final controller = Get.put(CounterController());
+  
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Obx(() => Text('${controller.count}')),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: controller.increment,
+        child: Icon(Icons.add),
+      ),
+    );
+  }
+}
+```
+
+**Visual:**
+- Live coding dengan hot reload
+- Show: Tap button, count updates automatically
+
+**[08:00 - 10:00] How It Works**
+
+> "Mari kita pahami apa yang terjadi di balik layar. Ketika kita tambahkan .obs, GetX membuat RxInt object yang bisa di-observe. Ketika value berubah, GetX notify semua Obx widgets yang menggunakan variable tersebut. Obx kemudian rebuild dirinya sendiri - hanya widget itu saja, bukan seluruh tree. Ini yang membuat GetX sangat efficient!"
+
+**Visual:**
+- Diagram: Observable → Change → Notify → Rebuild
+- Animation: Show only Obx widget rebuilding
+
+**[10:00 - 11:30] GetBuilder Alternative**
+
+> "Selain Obx, ada juga GetBuilder. GetBuilder lebih ringan tapi perlu manual update. Kapan pakai Obx, kapan pakai GetBuilder? Gunakan Obx untuk simple reactive updates. Gunakan GetBuilder untuk complex widgets atau ketika butuh control lebih detail."
+
+```dart
+GetBuilder<CounterController>(
+  builder: (controller) => Text('${controller.count}'),
+)
+```
+
+**Visual:**
+- Side by side comparison: Obx vs GetBuilder
+- Performance metrics
+
+**[11:30 - 12:00] Recap & Next Video**
+
+> "Oke, mari kita recap. Hari ini kita sudah belajar: apa itu GetX, kenapa GetX powerful, cara setup GetX, dan membuat counter app pertama dengan reactive programming. Di video berikutnya, kita akan explore lebih dalam tentang GetX State Manager, termasuk GetBuilder, update(), dan optimization techniques."
+
+**Visual:**
+- Bullet points recap
+- Preview next video thumbnail
+
+**[12:00 - 12:30] Call to Action**
+
+> "Jika video ini bermanfaat, jangan lupa like, subscribe, dan nyalakan notifikasi agar tidak ketinggalan video selanjutnya. Ada pertanyaan? Tulis di comment section. Sampai jumpa di video berikutnya!"
+
+**Visual:**
+- Like & Subscribe animation
+- End screen dengan next video
 
 ---
 
 ## 📹 Video 73 - GetX State Manager
 
-### Opening
-"Welcome back! Di video sebelumnya kita sudah kenalan dengan GetX. Sekarang kita akan belajar tentang GetX State Manager secara detail."
+**⏱️ Durasi:** 15-18 menit  
+**🎯 Objectives:** Menguasai Obx, GetBuilder, dan update strategies
 
-### Reactive Programming
-"GetX menggunakan konsep reactive programming. Artinya, UI akan otomatis update ketika data berubah. Kita tidak perlu setState lagi!"
+### 📝 Script
 
-### Observable Variables
-"Untuk membuat variable reactive, kita tambahkan .obs di belakangnya. Contoh: var count = 0.obs. Sesimple itu!"
+**[00:00 - 00:45] Opening & Recap**
 
-### Obx Widget
-"Untuk menampilkan reactive variable di UI, kita gunakan Obx widget. Obx akan otomatis rebuild ketika data berubah."
+> "Welcome back! Di video sebelumnya kita sudah kenalan dengan GetX dan membuat counter app sederhana. Hari ini kita akan deep dive ke GetX State Manager. Kita akan belajar perbedaan Obx dan GetBuilder, kapan menggunakan masing-masing, dan optimization techniques yang akan membuat app kalian super fast!"
 
-### GetBuilder
-"Selain Obx, ada juga GetBuilder. GetBuilder lebih ringan tapi perlu manual update dengan update() method."
+**Visual:** Quick recap dari video sebelumnya
 
-### Demo
-"Mari kita lihat demo. Saya akan buat counter app dengan kedua cara: Obx dan GetBuilder. Perhatikan perbedaannya!"
+**[00:45 - 03:00] Reactive Programming Concept**
 
-### Closing
-"Sekarang kalian sudah paham dasar state management GetX! Next video kita akan belajar tentang Unique ID. Stay tuned!"
+> "Sebelum kita mulai coding, mari kita pahami dulu konsep reactive programming. Bayangkan kalian punya spreadsheet Excel. Ketika kalian ubah cell A1, semua formula yang menggunakan A1 otomatis update kan? Nah, reactive programming konsepnya sama. Ketika data berubah, UI yang menggunakan data tersebut otomatis update."
+
+**Visual:**
+- Animation: Excel spreadsheet analogy
+- Diagram: Data → UI automatic update
+
+> "Di GetX, kita punya dua cara untuk implement reactive programming: Obx dan GetBuilder. Keduanya punya use case berbeda. Mari kita explore satu per satu."
+
+**[03:00 - 06:00] Deep Dive: Obx Widget**
+
+> "Pertama, Obx. Obx adalah widget yang otomatis rebuild ketika observable variable berubah. Cara kerjanya sangat simple: wrap widget kalian dengan Obx, dan gunakan observable variable di dalamnya."
+
+```dart
+// Observable variable
+var count = 0.obs;
+var name = 'John'.obs;
+var isLoading = false.obs;
+
+// Obx widget
+Obx(() => Text('Count: $count'))
+Obx(() => Text('Name: $name'))
+Obx(() => isLoading.value 
+  ? CircularProgressIndicator() 
+  : Text('Ready'))
+```
+
+> "Perhatikan, untuk mengakses value dari observable, kita bisa langsung pakai di string interpolation, atau gunakan .value untuk kondisi. Obx akan track semua observable yang digunakan di dalam closure-nya."
+
+**Visual:**
+- Live coding: Multiple Obx examples
+- Highlight: Automatic tracking
+
+**[06:00 - 07:30] Obx Best Practices**
+
+> "Ada beberapa best practices untuk Obx. Pertama, keep it simple. Obx cocok untuk widget kecil yang reactive. Kedua, jangan nest terlalu dalam. Ketiga, gunakan const widget di dalam Obx jika memungkinkan untuk optimization."
+
+```dart
+// ✅ Good
+Obx(() => Text('$count'))
+
+// ❌ Avoid
+Obx(() => Column(
+  children: [
+    // Too many widgets
+  ],
+))
+
+// ✅ Better with const
+Obx(() => Row(
+  children: [
+    const Icon(Icons.star),  // const!
+    Text('$count'),
+  ],
+))
+```
+
+**Visual:**
+- Code comparison: Good vs Bad practices
+- Performance impact visualization
+
+**[07:30 - 11:00] Deep Dive: GetBuilder**
+
+> "Sekarang GetBuilder. GetBuilder berbeda dengan Obx. GetBuilder tidak otomatis track changes. Kita harus manual panggil update() untuk rebuild widget. Kenapa pakai GetBuilder kalau harus manual? Karena GetBuilder lebih ringan dan memberi kita control lebih detail."
+
+```dart
+class CounterController extends GetxController {
+  int count = 0;  // No .obs needed!
+  
+  void increment() {
+    count++;
+    update();  // Manual update
+  }
+}
+
+// In view
+GetBuilder<CounterController>(
+  builder: (controller) => Text('${controller.count}'),
+)
+```
+
+> "Lihat, dengan GetBuilder, variable tidak perlu .obs. Kita cukup panggil update() setelah mengubah data. GetBuilder kemudian rebuild widget-nya."
+
+**Visual:**
+- Side by side: Obx vs GetBuilder code
+- Flow diagram: update() → rebuild
+
+**[11:00 - 13:00] GetBuilder with ID**
+
+> "GetBuilder punya fitur powerful: ID. Dengan ID, kita bisa update widget tertentu saja. Ini sangat berguna untuk optimization."
+
+```dart
+// Controller
+void incrementCounter1() {
+  counter1++;
+  update(['counter1']);  // Only update this ID
+}
+
+void incrementCounter2() {
+  counter2++;
+  update(['counter2']);  // Only update this ID
+}
+
+// View
+GetBuilder<Controller>(
+  id: 'counter1',
+  builder: (c) => Text('${c.counter1}'),
+)
+
+GetBuilder<Controller>(
+  id: 'counter2',
+  builder: (c) => Text('${c.counter2}'),
+)
+```
+
+> "Ketika kita panggil update dengan ID, hanya GetBuilder dengan ID tersebut yang rebuild. Widget lain tidak terpengaruh. Ini membuat app sangat efficient!"
+
+**Visual:**
+- Demo: Update counter1, only counter1 rebuilds
+- Highlight: Other widgets don't rebuild
+
+**[13:00 - 15:00] When to Use What?**
+
+> "Pertanyaan penting: kapan pakai Obx, kapan pakai GetBuilder? Gunakan Obx untuk: simple reactive widgets, real-time updates, dan ketika butuh automatic tracking. Gunakan GetBuilder untuk: complex widgets, batch updates, dan ketika butuh fine-grained control dengan ID."
+
+**Visual:**
+- Decision tree diagram
+- Use case examples
+
+**[15:00 - 16:30] Performance Comparison**
+
+> "Mari kita lihat performance comparison. Saya punya app dengan 100 widgets. Ketika satu data berubah, berapa widget yang rebuild? Dengan setState: semua 100 widgets. Dengan Obx: hanya 1 widget yang menggunakan data tersebut. Dengan GetBuilder + ID: hanya widget dengan ID spesifik. Lihat perbedaannya?"
+
+**Visual:**
+- Performance metrics
+- Rebuild count comparison
+- FPS graph
+
+**[16:30 - 17:30] Practical Example**
+
+> "Mari kita buat contoh praktis. Saya akan buat form dengan multiple fields. Setiap field punya validation. Kita akan gunakan kombinasi Obx dan GetBuilder untuk optimization maksimal."
+
+**Visual:**
+- Live coding: Form with validation
+- Show: Efficient updates
+
+**[17:30 - 18:00] Recap & Next**
+
+> "Recap: Hari ini kita belajar Obx untuk automatic reactive updates, GetBuilder untuk manual control, ID untuk targeted updates, dan kapan menggunakan masing-masing. Next video: Unique ID untuk optimization lebih lanjut. See you!"
+
+**Visual:**
+- Summary slide
+- Next video preview
 
 ---
 
 ## 📹 Video 74 - GetX Unique ID
 
-### Opening
-"Halo! Di video ini kita akan belajar tentang Unique ID di GetX. Fitur ini sangat berguna untuk optimasi performa aplikasi."
+**⏱️ Durasi:** 10-12 menit  
+**🎯 Objectives:** Mengoptimasi performa dengan Unique ID
 
-### Problem Statement
-"Bayangkan kita punya halaman dengan banyak widget. Ketika satu data berubah, kita tidak ingin semua widget rebuild kan? Nah, di sinilah Unique ID berguna!"
+### 📝 Script
 
-### How It Works
-"Dengan Unique ID, kita bisa update widget tertentu saja. Caranya, kita kasih ID ke GetBuilder, lalu panggil update dengan ID yang sama."
+**[00:00 - 01:00] Opening & Problem Statement**
 
-### Demo - Multiple Counters
-"Lihat demo ini. Saya punya 3 counter. Ketika counter 1 berubah, hanya widget counter 1 yang rebuild. Counter 2 dan 3 tidak terpengaruh!"
+> "Halo! Di video ini kita akan belajar tentang Unique ID di GetX - fitur yang akan membuat app kalian jauh lebih efficient. Bayangkan kalian punya halaman dengan 50 widgets. Ketika satu data berubah, apakah semua 50 widgets harus rebuild? Tentu tidak! Di sinilah Unique ID berguna."
 
-### Code Explanation
-"Di controller, kita panggil update dengan ID: update(['counter1']). Di view, kita kasih ID ke GetBuilder: GetBuilder(id: 'counter1'). Simple!"
+**Visual:**
+- Animation: 50 widgets, only 1 needs update
+- Problem visualization
 
-### Performance Benefits
-"Dengan Unique ID, aplikasi jadi lebih cepat karena hanya widget yang perlu di-update saja yang rebuild. Sangat berguna untuk aplikasi besar!"
+**[01:00 - 03:00] The Problem in Detail**
 
-### Closing
-"Itu dia Unique ID! Fitur kecil tapi sangat powerful. Next video kita akan belajar tentang Lifecycle. See you!"
+> "Mari kita lihat contoh konkret. Saya punya dashboard dengan 3 sections: User Info, Statistics, dan Recent Activities. Ketika user update profile picture, apakah Statistics dan Recent Activities perlu rebuild? Tidak kan? Tapi tanpa Unique ID, semua section akan rebuild. Ini waste of resources."
+
+**Visual:**
+- Dashboard mockup
+- Highlight: Unnecessary rebuilds
+
+**[03:00 - 05:30] Solution: Unique ID**
+
+> "Solusinya: Unique ID. Dengan Unique ID, kita bisa specify widget mana yang harus rebuild. Caranya sangat simple. Di controller, panggil update() dengan array of IDs. Di view, kasih ID ke GetBuilder."
+
+```dart
+// Controller
+class DashboardController extends GetxController {
+  String userName = 'John';
+  int totalSales = 1000;
+  List<String> activities = [];
+  
+  void updateUserName(String name) {
+    userName = name;
+    update(['userInfo']);  // Only update userInfo
+  }
+  
+  void updateSales(int sales) {
+    totalSales = sales;
+    update(['statistics']);  // Only update statistics
+  }
+}
+
+// View
+GetBuilder<DashboardController>(
+  id: 'userInfo',
+  builder: (c) => UserInfoWidget(c.userName),
+)
+
+GetBuilder<DashboardController>(
+  id: 'statistics',
+  builder: (c) => StatisticsWidget(c.totalSales),
+)
+```
+
+**Visual:**
+- Code walkthrough dengan highlighting
+- Flow: update(['id']) → only that widget rebuilds
+
+**[05:30 - 07:00] Multiple IDs**
+
+> "Kita juga bisa update multiple IDs sekaligus. Misalnya, ketika user logout, kita perlu clear user info dan statistics. Tinggal pass multiple IDs ke update()."
+
+```dart
+void logout() {
+  userName = 'Guest';
+  totalSales = 0;
+  update(['userInfo', 'statistics']);  // Update both
+}
+```
+
+**Visual:**
+- Demo: Logout updates multiple sections
+- Console log: Show which widgets rebuild
+
+**[07:00 - 09:00] Practical Demo**
+
+> "Mari kita lihat demo lengkap. Saya punya app dengan 3 counters. Counter 1, Counter 2, dan Counter 3. Masing-masing punya button increment sendiri. Perhatikan, ketika saya increment Counter 1, hanya Counter 1 yang rebuild. Counter 2 dan 3 tidak terpengaruh sama sekali."
+
+**Visual:**
+- Live demo dengan console logging
+- Highlight: Selective rebuilds
+- Performance metrics
+
+**[09:00 - 10:30] Best Practices**
+
+> "Best practices untuk Unique ID: Pertama, gunakan string yang descriptive untuk ID. Kedua, group related widgets dengan ID yang sama. Ketiga, jangan overuse - gunakan hanya untuk optimization yang benar-benar dibutuhkan. Keempat, combine dengan const widgets untuk optimization maksimal."
+
+**Visual:**
+- Code examples: Good vs Bad ID naming
+- Performance comparison
+
+**[10:30 - 11:00] Recap & Next**
+
+> "Recap: Unique ID memungkinkan kita update widget tertentu saja, menghemat resources, dan membuat app lebih responsive. Next video: Lifecycle methods untuk manage initialization dan cleanup. Stay tuned!"
 
 ---
 
 ## 📹 Video 75 - GetX Life Cycle
 
-### Opening
-"Welcome back! Hari ini kita akan belajar tentang Lifecycle di GetX Controller. Ini penting untuk manage resource dan cleanup."
+**⏱️ Durasi:** 12-15 menit  
+**🎯 Objectives:** Memahami dan menggunakan lifecycle methods
 
-### Three Main Methods
-"Ada 3 lifecycle methods utama: onInit, onReady, dan onClose. Mari kita bahas satu per satu."
+### 📝 Script
 
-### onInit()
-"onInit dipanggil pertama kali saat controller dibuat. Di sini kita bisa initialize data, setup listeners, atau load data dari API."
+**[00:00 - 01:00] Opening & Importance**
 
-### onReady()
-"onReady dipanggil setelah widget selesai di-render. Ini perfect untuk show dialog atau snackbar setelah halaman muncul."
+> "Welcome back! Hari ini topik yang sangat penting: Lifecycle di GetX Controller. Lifecycle methods adalah kunci untuk manage resources dengan baik. Tanpa lifecycle yang proper, app kalian bisa memory leak, crash, atau behave unexpectedly. Mari kita pelajari dengan detail!"
 
-### onClose()
-"onClose dipanggil saat controller dihapus dari memory. Di sini kita harus dispose TextEditingController, cancel streams, atau cleanup resources."
+**Visual:**
+- Animation: App lifecycle
+- Warning: Memory leak illustration
 
-### Demo
-"Mari kita lihat demo. Perhatikan console log. Ketika halaman dibuka, onInit dan onReady dipanggil. Ketika halaman ditutup, onClose dipanggil."
+**[01:00 - 03:00] Three Main Lifecycle Methods**
 
-### Best Practices
-"Best practice: selalu dispose resources di onClose. Jangan lupa cancel subscription dan close streams untuk avoid memory leak!"
+> "Ada 3 lifecycle methods utama di GetxController: onInit, onReady, dan onClose. Masing-masing dipanggil di waktu yang berbeda dan punya use case spesifik. Mari kita bahas satu per satu dengan detail."
 
-### Closing
-"Lifecycle methods sangat penting! Gunakan dengan benar untuk aplikasi yang stabil. Next: Workers!"
+**Visual:**
+- Timeline diagram: onInit → onReady → onClose
+- When each is called
+
+**[03:00 - 05:30] onInit() - Initialization**
+
+> "Pertama, onInit(). Method ini dipanggil pertama kali saat controller dibuat - sebelum widget di-render. Di sini kita bisa initialize data, setup listeners, atau prepare resources. Contoh: load data dari local storage, setup stream subscriptions, atau initialize services."
+
+```dart
+class UserController extends GetxController {
+  final box = GetStorage();
+  late String userName;
+  
+  @override
+  void onInit() {
+    super.onInit();  // Always call super first!
+    
+    // Load from storage
+    userName = box.read('userName') ?? 'Guest';
+    
+    // Setup listeners
+    ever(userName.obs, (name) => box.write('userName', name));
+    
+    print('✅ UserController initialized');
+  }
+}
+```
+
+**Visual:**
+- Code walkthrough
+- Console log: Show onInit called
+- Timing diagram
+
+**[05:30 - 08:00] onReady() - After Build**
+
+> "Kedua, onReady(). Method ini dipanggil setelah widget selesai di-render - setelah first frame. Ini perfect untuk show dialog, snackbar, atau navigate ke halaman lain. Kenapa tidak di onInit? Karena di onInit, widget belum ready. Kalau kita show dialog di onInit, bisa error."
+
+```dart
+@override
+void onReady() {
+  super.onReady();
+  
+  // Show welcome dialog after page loaded
+  if (isFirstTime) {
+    Get.dialog(WelcomeDialog());
+  }
+  
+  // Fetch data from API
+  fetchUserData();
+  
+  print('✅ Widget ready, onReady called');
+}
+```
+
+**Visual:**
+- Timeline: onInit → build → onReady
+- Demo: Dialog shown after page loads
+- Console timing
+
+**[08:00 - 11:00] onClose() - Cleanup**
+
+> "Ketiga, dan ini SANGAT PENTING: onClose(). Method ini dipanggil saat controller dihapus dari memory. Di sini kita HARUS cleanup resources: dispose TextEditingController, cancel stream subscriptions, close database connections, cancel timers, dll. Kalau tidak cleanup, app kalian akan memory leak!"
+
+```dart
+class FormController extends GetxController {
+  final nameController = TextEditingController();
+  final emailController = TextEditingController();
+  StreamSubscription? _subscription;
+  Timer? _timer;
+  
+  @override
+  void onInit() {
+    super.onInit();
+    _subscription = someStream.listen((data) {});
+    _timer = Timer.periodic(Duration(seconds: 1), (t) {});
+  }
+  
+  @override
+  void onClose() {
+    // MUST dispose!
+    nameController.dispose();
+    emailController.dispose();
+    _subscription?.cancel();
+    _timer?.cancel();
+    
+    print('🧹 Cleanup completed');
+    super.onClose();
+  }
+}
+```
+
+**Visual:**
+- Memory leak animation: Before vs After cleanup
+- Console: Show cleanup logs
+- Memory usage graph
+
+**[11:00 - 13:00] Complete Lifecycle Demo**
+
+> "Mari kita lihat complete lifecycle demo. Saya akan buka halaman, tunggu beberapa detik, lalu close. Perhatikan console log. Pertama, onInit dipanggil. Lalu onReady. Ketika saya close halaman, onClose dipanggil. Semua resources di-cleanup dengan baik."
+
+**Visual:**
+- Full screen demo
+- Console log dengan timestamps
+- Memory profiler
+
+**[13:00 - 14:00] Common Mistakes**
+
+> "Common mistakes yang sering terjadi: Pertama, lupa call super.onInit() atau super.onClose(). Kedua, tidak dispose TextEditingController. Ketiga, tidak cancel subscriptions. Keempat, show dialog di onInit instead of onReady. Avoid these mistakes!"
+
+**Visual:**
+- Code examples: Mistakes highlighted
+- Consequences of each mistake
+
+**[14:00 - 15:00] Recap & Next**
+
+> "Recap: onInit untuk initialization, onReady untuk post-build actions, onClose untuk cleanup. Always cleanup resources! Next video: Workers untuk reactive listeners. Exciting!"
 
 ---
 
 ## 📹 Video 76 - GetX Workers
 
-### Opening
-"Halo semuanya! Di video ini kita akan belajar tentang Workers. Workers adalah cara untuk bereaksi otomatis ketika data berubah."
+**⏱️ Durasi:** 18-20 menit  
+**🎯 Objectives:** Menguasai 4 jenis workers dan use cases
 
-### Four Types of Workers
-"Ada 4 jenis workers: ever, once, debounce, dan interval. Masing-masing punya kegunaan berbeda."
+### 📝 Script
 
-### ever()
-"ever dipanggil setiap kali variable berubah. Cocok untuk logging atau trigger action setiap perubahan."
+**[00:00 - 01:30] Opening & Concept**
 
-### once()
-"once hanya dipanggil sekali saat variable pertama kali berubah. Berguna untuk welcome message atau first-time setup."
+> "Halo semuanya! Di video ini kita akan belajar Workers - salah satu fitur paling powerful di GetX. Workers adalah cara untuk bereaksi otomatis ketika data berubah. Bayangkan kalian punya search field. Setiap kali user ketik, kalian ingin hit API. Tapi tidak setiap keystroke kan? Nah, Workers solusinya!"
 
-### debounce()
-"debounce menunggu user berhenti mengetik baru dipanggil. Perfect untuk search field! Tidak perlu hit API setiap keystroke."
+**Visual:**
+- Animation: User typing → API call
+- Problem: Too many API calls
 
-### interval()
-"interval dipanggil dengan interval tertentu selama variable berubah. Cocok untuk auto-save atau periodic sync."
+**[01:30 - 03:00] Four Types of Workers**
 
-### Demo
-"Lihat demo ini. Saya punya 4 field yang masing-masing menggunakan worker berbeda. Perhatikan kapan setiap worker dipanggil!"
+> "GetX punya 4 jenis workers: ever, once, debounce, dan interval. Masing-masing punya behavior dan use case berbeda. Mari kita explore satu per satu dengan contoh praktis."
 
-### Practical Use Cases
-"Use case: ever untuk analytics, once untuk tutorial, debounce untuk search, interval untuk auto-save draft."
+**Visual:**
+- Grid: 4 workers dengan icons
+- Quick description each
 
-### Closing
-"Workers sangat powerful! Gunakan sesuai kebutuhan. Next video: Navigation tanpa BuildContext!"
+**[03:00 - 06:00] ever() - Every Change**
+
+> "Pertama, ever(). Worker ini dipanggil SETIAP KALI variable berubah. Cocok untuk logging, analytics, atau trigger action yang harus selalu terjadi."
+
+```dart
+class AnalyticsController extends GetxController {
+  var pageViews = 0.obs;
+  var buttonClicks = 0.obs;
+  
+  @override
+  void onInit() {
+    super.onInit();
+    
+    // Log every page view
+    ever(pageViews, (count) {
+      print('📊 Page viewed $count times');
+      sendToAnalytics('page_view', count);
+    });
+    
+    // Track every button click
+    ever(buttonClicks, (count) {
+      print('🖱️ Button clicked $count times');
+      if (count == 10) {
+        Get.snackbar('Achievement', 'You clicked 10 times!');
+      }
+    });
+  }
+}
+```
+
+**Visual:**
+- Live demo: Every change triggers callback
+- Console log: Show every call
+- Use case examples
+
+**[06:00 - 09:00] once() - First Change Only**
+
+> "Kedua, once(). Worker ini hanya dipanggil SEKALI saat variable pertama kali berubah. Perfect untuk welcome message, first-time tutorial, atau one-time setup."
+
+```dart
+class OnboardingController extends GetxController {
+  var userName = ''.obs;
+  var hasCompletedTutorial = false.obs;
+  
+  @override
+  void onInit() {
+    super.onInit();
+    
+    // Show welcome only once
+    once(userName, (name) {
+      print('👋 Welcome $name! (shown only once)');
+      Get.snackbar('Welcome', 'Hello $name!');
+    });
+    
+    // Tutorial completion
+    once(hasCompletedTutorial, (completed) {
+      if (completed) {
+        print('🎉 Tutorial completed!');
+        saveToStorage('tutorial_done', true);
+      }
+    });
+  }
+}
+```
+
+**Visual:**
+- Demo: Change multiple times, callback only once
+- Highlight: First change only
+- Use cases: Welcome, tutorial, first-time setup
+
+**[09:00 - 13:00] debounce() - Wait for Pause**
+
+> "Ketiga, dan ini yang paling sering dipakai: debounce(). Worker ini menunggu user berhenti mengetik baru dipanggil. Ini PERFECT untuk search field! Tidak perlu hit API setiap keystroke. Tunggu user selesai ketik, baru search."
+
+```dart
+class SearchController extends GetxController {
+  var searchQuery = ''.obs;
+  var searchResults = <String>[].obs;
+  var isSearching = false.obs;
+  
+  @override
+  void onInit() {
+    super.onInit();
+    
+    // Wait 800ms after user stops typing
+    debounce(
+      searchQuery,
+      (query) {
+        if (query.isNotEmpty) {
+          performSearch(query);
+        }
+      },
+      time: Duration(milliseconds: 800),
+    );
+  }
+  
+  Future<void> performSearch(String query) async {
+    print('🔍 Searching for: $query');
+    isSearching.value = true;
+    
+    // Simulate API call
+    await Future.delayed(Duration(seconds: 1));
+    searchResults.value = ['Result 1', 'Result 2', 'Result 3'];
+    
+    isSearching.value = false;
+    print('✅ Search completed');
+  }
+}
+```
+
+**Visual:**
+- Live demo: Type fast, API called once
+- Timeline: Keystrokes → Wait → API call
+- Performance comparison: With vs without debounce
+
+**[13:00 - 16:00] interval() - Periodic Updates**
+
+> "Keempat, interval(). Worker ini dipanggil dengan interval tertentu SELAMA variable berubah. Cocok untuk auto-save, periodic sync, atau real-time updates."
+
+```dart
+class EditorController extends GetxController {
+  var documentContent = ''.obs;
+  var lastSaved = DateTime.now().obs;
+  var isDirty = false.obs;
+  
+  @override
+  void onInit() {
+    super.onInit();
+    
+    // Auto-save every 5 seconds while editing
+    interval(
+      documentContent,
+      (content) {
+        if (isDirty.value) {
+          autoSave(content);
+        }
+      },
+      time: Duration(seconds: 5),
+    );
+  }
+  
+  void autoSave(String content) {
+    print('💾 Auto-saving... (${content.length} characters)');
+    // Save to storage or API
+    lastSaved.value = DateTime.now();
+    isDirty.value = false;
+    Get.snackbar('Saved', 'Document auto-saved');
+  }
+}
+```
+
+**Visual:**
+- Demo: Type continuously, saves every 5 seconds
+- Timeline: Changes → Interval → Save
+- Use cases: Auto-save, sync, polling
+
+**[16:00 - 18:00] Combining Workers**
+
+> "Kita bisa combine multiple workers untuk behavior yang complex. Contoh: form dengan validation real-time, auto-save, dan analytics."
+
+```dart
+class FormController extends GetxController {
+  var email = ''.obs;
+  var password = ''.obs;
+  var formData = {}.obs;
+  
+  @override
+  void onInit() {
+    super.onInit();
+    
+    // Validate on every change
+    ever(email, (value) {
+      validateEmail(value);
+    });
+    
+    // Show welcome on first valid email
+    once(email, (value) {
+      if (isValidEmail(value)) {
+        Get.snackbar('Great!', 'Valid email entered');
+      }
+    });
+    
+    // Auto-save after user stops typing
+    debounce(formData, (data) {
+      saveFormData(data);
+    }, time: Duration(seconds: 2));
+    
+    // Periodic backup
+    interval(formData, (data) {
+      backupToCloud(data);
+    }, time: Duration(minutes: 5));
+  }
+}
+```
+
+**Visual:**
+- Complex demo: All workers working together
+- Console: Show different workers triggering
+- Real-world example
+
+**[18:00 - 19:00] Best Practices & Pitfalls**
+
+> "Best practices: Pertama, always dispose workers di onClose. Kedua, gunakan appropriate time duration. Ketiga, avoid heavy operations di workers. Keempat, combine workers untuk complex behavior. Pitfalls to avoid: Jangan lupa cancel workers, jangan set time terlalu pendek, dan jangan trigger infinite loops!"
+
+**Visual:**
+- Checklist: Best practices
+- Warning signs: Common pitfalls
+
+**[19:00 - 20:00] Recap & Next**
+
+> "Recap: ever untuk every change, once untuk first change, debounce untuk wait after pause, interval untuk periodic updates. Workers sangat powerful untuk reactive programming! Next: Navigation tanpa BuildContext!"
 
 ---
 
 ## 📹 Video 77 - GetX Navigation
 
-### Opening
-"Welcome back! Hari ini kita akan belajar navigasi dengan GetX. Yang paling keren: tidak perlu BuildContext!"
+**⏱️ Durasi:** 16-18 menit  
+**🎯 Objectives:** Master navigation tanpa BuildContext
 
-### Traditional vs GetX
-"Biasanya kita pakai Navigator.push(context, ...). Dengan GetX, cukup Get.to(). Tidak perlu context!"
+### 📝 Script
 
-### Basic Navigation
-"Get.to() untuk push halaman baru. Get.back() untuk kembali. Get.off() untuk replace. Get.offAll() untuk clear stack."
+**[00:00 - 01:30] Opening & The Problem**
 
-### Named Routes
-"GetX juga support named routes. Definisikan di getPages, lalu panggil dengan Get.toNamed('/home')."
+> "Welcome back! Hari ini kita akan belajar salah satu fitur paling loved dari GetX: Navigation tanpa BuildContext! Pernahkah kalian frustasi harus pass BuildContext ke mana-mana? Atau error 'context not found'? GetX solves this problem completely!"
 
-### Passing Data
-"Kirim data dengan arguments: Get.to(NextPage(), arguments: data). Terima dengan Get.arguments. Simple!"
+**Visual:**
+- Code comparison: Traditional vs GetX navigation
+- Highlight: No context needed!
 
-### Demo
-"Mari kita coba semua navigation methods. Perhatikan perbedaan Get.to, Get.off, dan Get.offAll."
+**[01:30 - 03:00] Traditional Navigation Problems**
 
-### Dialog & BottomSheet
-"Bonus: Get.dialog() dan Get.bottomSheet() juga tidak perlu context! Sangat convenient."
+> "Mari kita lihat masalah traditional navigation. Pertama, harus pass context everywhere. Kedua, tidak bisa navigate dari controller atau service. Ketiga, code jadi verbose dan repetitive. Keempat, testing jadi susah. GetX eliminates all these problems!"
 
-### Closing
-"Navigation jadi super mudah dengan GetX! Next video: Dynamic URL parameters!"
+```dart
+// ❌ Traditional - Need context
+Navigator.push(
+  context,
+  MaterialPageRoute(builder: (context) => NextPage()),
+);
+
+// ✅ GetX - No context!
+Get.to(NextPage());
+```
+
+**Visual:**
+- Side by side comparison
+- Highlight: Simplicity of GetX
+
+**[03:00 - 06:00] Basic Navigation Methods**
+
+> "GetX punya beberapa navigation methods. Mari kita bahas satu per satu. Pertama, Get.to() untuk push halaman baru. Kedua, Get.back() untuk kembali. Ketiga, Get.off() untuk replace halaman saat ini. Keempat, Get.offAll() untuk clear semua stack dan navigate."
+
+```dart
+// Push new page
+Get.to(ProfilePage());
+
+// Go back
+Get.back();
+
+// Replace current page
+Get.off(LoginPage());
+
+// Clear all and go to home
+Get.offAll(HomePage());
+```
+
+**Visual:**
+- Animation: Stack visualization
+- Each method's effect on stack
+
+**[06:00 - 09:00] Named Routes**
+
+> "GetX juga support named routes - lebih organized untuk aplikasi besar. Pertama, define routes di GetMaterialApp. Lalu navigate dengan Get.toNamed()."
+
+```dart
+// In main.dart
+GetMaterialApp(
+  getPages: [
+    GetPage(name: '/', page: () => HomePage()),
+    GetPage(name: '/profile', page: () => ProfilePage()),
+    GetPage(name: '/settings', page: () => SettingsPage()),
+  ],
+)
+
+// Navigate
+Get.toNamed('/profile');
+Get.toNamed('/settings');
+Get.offAllNamed('/');  // Go to home, clear stack
+```
+
+**Visual:**
+- Code structure: Routes definition
+- Demo: Named navigation
+
+**[09:00 - 12:00] Passing Data**
+
+> "Passing data sangat mudah dengan GetX. Ada beberapa cara: arguments, parameters, atau Get.arguments. Mari kita lihat masing-masing."
+
+```dart
+// Method 1: Direct arguments
+Get.to(
+  ProfilePage(),
+  arguments: {'userId': 123, 'name': 'John'},
+);
+
+// In ProfilePage
+final args = Get.arguments;
+print(args['userId']);  // 123
+
+// Method 2: Named routes with arguments
+Get.toNamed('/profile', arguments: userData);
+
+// Method 3: Constructor
+Get.to(ProfilePage(userId: 123));
+```
+
+**Visual:**
+- Demo: Pass and receive data
+- Console: Show data received
+
+**[12:00 - 14:00] Dialog, BottomSheet, SnackBar**
+
+> "Bonus: GetX juga punya methods untuk dialog, bottomsheet, dan snackbar - semua tanpa context!"
+
+```dart
+// Dialog
+Get.dialog(
+  AlertDialog(
+    title: Text('Alert'),
+    content: Text('This is a dialog'),
+    actions: [
+      TextButton(
+        onPressed: () => Get.back(),
+        child: Text('OK'),
+      ),
+    ],
+  ),
+);
+
+// BottomSheet
+Get.bottomSheet(
+  Container(
+    child: Text('This is bottom sheet'),
+  ),
+);
+
+// SnackBar
+Get.snackbar('Title', 'Message');
+```
+
+**Visual:**
+- Live demo: Show each UI component
+- Highlight: No context needed
+
+**[14:00 - 16:00] Advanced Navigation**
+
+> "Ada juga advanced methods. Get.until() untuk navigate back sampai kondisi terpenuhi. Get.offUntil() untuk replace sampai kondisi. Dan Get.offNamedUntil() untuk named routes."
+
+```dart
+// Go back until home page
+Get.until((route) => route.isFirst);
+
+// Replace until condition
+Get.offUntil(
+  LoginPage(),
+  (route) => route.settings.name == '/home',
+);
+```
+
+**Visual:**
+- Stack visualization: Complex navigation
+- Use cases for each method
+
+**[16:00 - 17:00] Navigation from Anywhere**
+
+> "Yang paling powerful: kalian bisa navigate dari MANA SAJA! Dari controller, dari service, dari helper function, bahkan dari static method. Tidak perlu pass context!"
+
+```dart
+// From controller
+class AuthController extends GetxController {
+  void logout() {
+    clearUserData();
+    Get.offAllNamed('/login');  // No context needed!
+  }
+}
+
+// From service
+class ApiService {
+  void handleUnauthorized() {
+    Get.offAllNamed('/login');  // Works!
+  }
+}
+```
+
+**Visual:**
+- Code examples: Navigate from different places
+- Highlight: Flexibility
+
+**[17:00 - 18:00] Recap & Next**
+
+> "Recap: Get.to, Get.back, Get.off, Get.offAll untuk basic navigation. Named routes untuk organized code. Pass data dengan arguments. Navigate dari mana saja tanpa context! Next: Dynamic URL parameters!"
 
 ---
 
-## 📹 Video 78 - GetX Dynamic URL
 
-### Opening
-"Halo! Di video ini kita akan belajar Dynamic URL di GetX. Fitur ini mirip web routing!"
+## 📹 Videos 78-94 - Detailed Scripts Summary
 
-### Why Dynamic URL?
-"Dynamic URL berguna untuk deep linking, share links, dan struktur routing yang lebih clean."
+### Video 78 - GetX Dynamic URL (15 min)
+**Key Points:**
+- Path parameters: `/user/:id`
+- Query parameters: `/search?query=flutter`
+- Multiple parameters: `/product/:id/review/:reviewId`
+- Accessing with `Get.parameters['id']`
+- Use cases: Deep linking, web-like routing
 
-### Path Parameters
-"Kita bisa define route dengan parameter: '/user/:id'. Lalu akses dengan Get.parameters['id']."
+### Video 79 - GetX SnackBar (12 min)
+**Key Points:**
+- `Get.snackbar('Title', 'Message')`
+- Customization: position, color, icon, duration
+- With action button for UNDO functionality
+- Floating snackbar with shadow
+- No BuildContext needed
 
-### Multiple Parameters
-"Bisa juga multiple parameters: '/product/:productId/review/:reviewId'. Sangat flexible!"
+### Video 80 - GetX Dialog (12 min)
+**Key Points:**
+- `Get.defaultDialog()` for simple dialogs
+- Confirm dialog with cancel/confirm buttons
+- Custom dialog with `Get.dialog()`
+- Input dialog with TextField
+- Barrier dismissible options
 
-### Query Parameters
-"Query parameters juga supported: '/search?query=flutter&filter=recent'. Otomatis di-parse oleh GetX!"
+### Video 81 - GetX Bottom Sheets (12 min)
+**Key Points:**
+- `Get.bottomSheet()` basic usage
+- Custom design with gradient
+- Menu bottom sheet for actions
+- Dismissible with drag
+- Enable/disable drag
 
-### Demo
-"Lihat demo ini. Saya akan navigate ke berbagai route dengan parameter berbeda. Perhatikan URL-nya!"
+### Video 82 - Dependency Management (15 min)
+**Key Points:**
+- `Get.put()` - instant injection
+- `Get.lazyPut()` - lazy loading
+- `Get.find()` - retrieve controller
+- When to use each method
+- Memory management
 
-### Use Cases
-"Use case: user profile (/user/123), product detail (/product/456), search results dengan filter."
+### Video 83 - Get.putAsync (10 min)
+**Key Points:**
+- Async initialization
+- `Get.putAsync(() => Controller().init())`
+- Loading state handling
+- Use cases: API initialization, database setup
+- Error handling
 
-### Closing
-"Dynamic URL membuat routing lebih professional! Next: SnackBar tanpa context!"
+### Video 84 - Get.create (10 min)
+**Key Points:**
+- Factory pattern - always new instance
+- `Get.create(() => Controller())`
+- vs Get.put (singleton)
+- permanent: true option
+- tag for multiple instances
 
----
+### Video 85 - GetX Bindings (15 min)
+**Key Points:**
+- Organize dependencies per route
+- `class HomeBinding extends Bindings`
+- Auto dispose when route closed
+- InitialBinding for global dependencies
+- Best practices for large apps
 
-## 📹 Video 79 - GetX SnackBar
+### Video 86 - GetX Translations (14 min)
+**Key Points:**
+- Multi-language support
+- `class AppTranslations extends Translations`
+- `.tr` for simple translation
+- `.trParams()` for parameters
+- `Get.updateLocale()` to change language
 
-### Opening
-"Welcome back! Hari ini kita akan belajar GetX SnackBar. Lagi-lagi, tidak perlu BuildContext!"
+### Video 87 - GetX Change Theme (12 min)
+**Key Points:**
+- `Get.changeTheme(ThemeData.dark())`
+- `Get.changeThemeMode()` for toggle
+- `Get.isDarkMode` to check current theme
+- Persistent theme with Get Storage
+- Custom themes
 
-### Basic SnackBar
-"Cara paling simple: Get.snackbar('Title', 'Message'). Itu saja! Otomatis muncul di layar."
+### Video 88 - GetX GetConnect (16 min)
+**Key Points:**
+- HTTP client built-in
+- `class ApiProvider extends GetConnect`
+- GET, POST, PUT, DELETE methods
+- Interceptors for auth/logging
+- Automatic JSON parsing
 
-### Customization
-"Kita bisa customize warna, icon, position, duration, dan masih banyak lagi. Sangat flexible!"
+### Video 89 - GetX Other Advance APIs (14 min)
+**Key Points:**
+- `GetPlatform` for platform detection
+- `Get.width`, `Get.height` for screen size
+- `Get.context` for BuildContext access
+- `Get.theme` for theme access
+- Responsive design helpers
 
-### SnackBar Position
-"snackPosition bisa TOP atau BOTTOM. Sesuaikan dengan design app kalian."
+### Video 90 - GetX StateMixin (13 min)
+**Key Points:**
+- State management with status
+- Loading, Success, Error, Empty states
+- `with StateMixin<T>`
+- `change(data, status: RxStatus.success())`
+- `obx()` method for UI
 
-### With Action Button
-"Bisa juga tambah action button. Contoh: UNDO button untuk cancel delete action."
+### Video 91 - GetX GetUtils (12 min)
+**Key Points:**
+- `GetUtils.isEmail()` validation
+- `GetUtils.isPhoneNumber()` validation
+- `GetUtils.isURL()` validation
+- `GetUtils.isNum()` check
+- String utilities
 
-### Floating SnackBar
-"Untuk tampilan lebih modern, bisa bikin floating snackbar dengan shadow dan blur effect."
+### Video 92 - GetX Get Storage (15 min)
+**Key Points:**
+- Fast local storage
+- `await GetStorage.init()`
+- `box.write('key', value)`
+- `box.read('key')`
+- Listen to changes
+- Faster than SharedPreferences
 
-### Demo
-"Mari kita lihat berbagai jenis snackbar: simple, custom, with action, dan floating. Semuanya tanpa context!"
+### Video 93 - GetX Get CLI (14 min)
+**Key Points:**
+- `dart pub global activate get_cli`
+- `get create project:name`
+- `get create page:name`
+- `get create controller:name`
+- Project structure generation
 
-### Best Practices
-"Gunakan snackbar untuk feedback singkat. Jangan terlalu banyak text. Keep it simple!"
-
-### Closing
-"SnackBar jadi mudah dengan GetX! Next video: Dialog!"
-
----
-
-## 📹 Video 80 - GetX Dialog
-
-### Opening
-"Halo semuanya! Melanjutkan UI components, sekarang kita belajar GetX Dialog."
-
-### Simple Dialog
-"Get.defaultDialog() untuk dialog simple. Bisa kasih title, message, dan button confirm."
-
-### Confirm Dialog
-"Untuk konfirmasi action, gunakan textCancel dan textConfirm. User bisa pilih cancel atau confirm."
-
-### Custom Dialog
-"Mau design sendiri? Gunakan Get.dialog() dengan custom widget. Full control!"
-
-### Input Dialog
-"Bisa juga bikin dialog dengan TextField untuk input data. Sangat berguna!"
-
-### Demo
-"Lihat berbagai jenis dialog: simple, confirm, custom dengan gradient, dan input dialog."
-
-### When to Use
-"Gunakan dialog untuk: konfirmasi delete, show info penting, atau input data singkat."
-
-### Closing
-"Dialog jadi lebih mudah! Next: BottomSheet!"
-
----
-
-## 📹 Video 81 - GetX Bottom Sheets
-
-### Opening
-"Welcome back! Video terakhir untuk UI components: GetX BottomSheet!"
-
-### Basic BottomSheet
-"Get.bottomSheet() untuk show bottom sheet. Bisa kasih custom widget di dalamnya."
-
-### Dismissible
-"BottomSheet bisa di-dismiss dengan drag down atau tap outside. Bisa di-configure!"
-
-### Custom Design
-"Kita bisa bikin design custom dengan gradient, rounded corners, dan animasi smooth."
-
-### Menu BottomSheet
-"Use case populer: menu actions. Show list of actions yang bisa dipilih user."
-
-### Demo
-"Mari kita lihat: simple bottom sheet, custom design dengan gradient, dan menu bottom sheet."
-
-### Best Practices
-"Gunakan bottom sheet untuk: show options, filters, atau form input yang tidak terlalu panjang."
-
-### Closing
-"Itu dia 3 UI components GetX! Semuanya tanpa BuildContext. Next: Dependency Management!"
-
----
-
-## 📹 Video 82 - GetX Dependency Management
-
-### Opening
-"Halo! Sekarang kita masuk ke topik penting: Dependency Management. GetX punya berbagai cara untuk inject dependencies."
-
-### Why Dependency Injection?
-"Dependency injection membuat code lebih testable, maintainable, dan loosely coupled. Sangat penting untuk aplikasi besar!"
-
-### Get.put()
-"Get.put() langsung membuat instance controller. Instance dibuat saat Get.put() dipanggil."
-
-### Get.lazyPut()
-"Get.lazyPut() membuat instance hanya saat pertama kali digunakan. Lebih efficient untuk memory!"
-
-### Get.find()
-"Untuk mengambil controller yang sudah di-inject, gunakan Get.find(). Simple dan type-safe!"
-
-### Demo
-"Mari kita lihat perbedaan Get.put() dan Get.lazyPut(). Perhatikan kapan controller dibuat!"
-
-### When to Use What
-"Gunakan put untuk controller yang langsung dipakai. Gunakan lazyPut untuk controller yang mungkin tidak dipakai."
-
-### Closing
-"Dependency injection dasar sudah! Next video: Get.putAsync untuk async initialization!"
-
----
-
-## 📹 Video 83 - Get.putAsync
-
-### Opening
-"Welcome back! Di video ini kita akan belajar Get.putAsync untuk async initialization."
-
-### The Problem
-"Kadang controller perlu load data dari API atau database sebelum siap dipakai. Gimana caranya?"
-
-### Get.putAsync Solution
-"Get.putAsync() menunggu async initialization selesai sebelum controller bisa digunakan."
-
-### Implementation
-"Di controller, buat method init() yang return Future. Di view, panggil Get.putAsync(() => Controller().init())."
-
-### Loading State
-"Saat initialization, kita bisa show loading indicator. Setelah selesai, show data."
-
-### Demo
-"Lihat demo ini. Controller load data 2 detik. UI show loading, lalu show data setelah ready."
-
-### Use Cases
-"Use case: load user data, initialize database, setup services, atau fetch config dari server."
-
-### Closing
-"Get.putAsync perfect untuk async initialization! Next: Get.create untuk factory pattern!"
+### Video 94 - GetX Get CLI Review (12 min)
+**Key Points:**
+- Complete CLI commands review
+- Project structure best practices
+- Code generation benefits
+- Integration with GetX
+- Productivity boost
+- Series recap and conclusion
 
 ---
 
-## 📹 Video 84 - Get.create
-
-### Opening
-"Halo! Hari ini kita belajar Get.create. Ini berbeda dari put dan lazyPut!"
-
-### Factory Pattern
-"Get.create() selalu membuat instance baru setiap kali Get.find() dipanggil. Ini factory pattern!"
-
-### When to Use
-"Gunakan Get.create() ketika butuh instance baru setiap kali. Contoh: form controller, temporary data."
-
-### Permanent Controllers
-"Ada juga parameter permanent: true. Controller tidak akan dihapus dari memory sampai app ditutup."
-
-### Tagged Instances
-"Dengan tag, kita bisa punya multiple instances dari controller yang sama. Sangat flexible!"
-
-### Demo
-"Mari kita lihat: Get.create membuat instance baru, permanent controller tidak dihapus, dan tagged instances."
-
-### Comparison
-"Recap: put = singleton, lazyPut = lazy singleton, create = factory, permanent = never delete."
-
-### Closing
-"Sekarang kalian paham semua dependency injection methods! Next: Bindings untuk organize dependencies!"
-
----
-
-## 📹 Video 85 - GetX Bindings
-
-### Opening
-"Welcome back! Sekarang kita akan belajar Bindings. Ini cara untuk organize dependencies per route."
-
-### What is Bindings?
-"Bindings adalah class yang define dependencies untuk suatu route. Semua dependencies di satu tempat!"
-
-### Why Bindings?
-"Keuntungan: code lebih organized, dependencies terpisah per route, auto dispose saat route ditutup."
-
-### Creating Bindings
-"Buat class yang extends Bindings, override dependencies(), lalu inject controllers dengan lazyPut."
-
-### Using Bindings
-"Di GetPage, tambahkan parameter binding. Controllers otomatis di-inject saat route dibuka!"
-
-### Initial Bindings
-"Ada juga InitialBinding untuk dependencies global yang dibutuhkan di seluruh app."
-
-### Demo
-"Lihat demo: HomeBinding inject 3 controllers, ProductBinding inject 2 controllers. Semua otomatis!"
-
-### Best Practices
-"Gunakan Bindings untuk aplikasi besar. Satu binding per feature. Lebih clean dan maintainable!"
-
-### Closing
-"Bindings membuat dependency management lebih professional! Next: Translations untuk multi-language!"
-
----
-
-## 📹 Video 86 - GetX Translations
-
-### Opening
-"Halo semuanya! Di video ini kita akan belajar Translations. Membuat app multi-language jadi mudah!"
-
-### Why Multi-Language?
-"Multi-language membuat app bisa digunakan user dari berbagai negara. Meningkatkan reach dan user experience!"
-
-### Setup Translations
-"Buat class yang extends Translations, define keys untuk setiap bahasa. Simple!"
-
-### Using Translations
-"Di GetMaterialApp, set translations dan locale. Di widget, gunakan .tr untuk translate text."
-
-### Parameters in Translation
-"Bisa juga pakai parameter: 'greeting'.trParams({'name': 'John'}). Sangat flexible!"
-
-### Change Language
-"Untuk ganti bahasa, panggil Get.updateLocale(). UI otomatis update!"
-
-### Demo
-"Mari kita coba: app dengan 3 bahasa (English, Indonesian, Spanish). Ganti bahasa secara real-time!"
-
-### Best Practices
-"Organize translations per feature. Gunakan keys yang descriptive. Test semua bahasa!"
-
-### Closing
-"Multi-language jadi mudah dengan GetX! Next: Theme management untuk dark mode!"
-
----
-
-## 📹 Video 87 - GetX Change Theme
-
-### Opening
-"Welcome back! Hari ini kita belajar Theme Management. Dark mode dan light mode jadi mudah!"
-
-### Why Theme Management?
-"User suka punya pilihan theme. Dark mode juga lebih nyaman untuk mata di malam hari."
-
-### Get.changeTheme()
-"Untuk ganti theme, cukup panggil Get.changeTheme(ThemeData.dark()). Sesimple itu!"
-
-### Get.changeThemeMode()
-"Atau gunakan Get.changeThemeMode() untuk toggle antara light dan dark mode."
-
-### Get.isDarkMode
-"Untuk cek theme saat ini, gunakan Get.isDarkMode. Return true jika dark mode."
-
-### Persistent Theme
-"Combine dengan Get Storage untuk save theme preference. User tidak perlu set ulang setiap buka app!"
-
-### Demo
-"Lihat demo: switch antara light mode, dark mode, dan toggle theme. Semua smooth dan instant!"
-
-### Custom Themes
-"Bisa juga bikin custom theme dengan warna sendiri. Full customization!"
-
-### Closing
-"Theme management jadi mudah! Next: GetConnect untuk HTTP requests!"
-
----
-
-## 📹 Video 88 - GetX GetConnect
-
-### Opening
-"Halo! Di video ini kita akan belajar GetConnect. HTTP client bawaan GetX untuk API calls!"
-
-### Why GetConnect?
-"GetConnect sudah include di GetX. Tidak perlu package tambahan. Plus, punya fitur interceptors!"
-
-### Setup GetConnect
-"Buat class yang extends GetConnect. Set baseUrl dan timeout di onInit()."
-
-### HTTP Methods
-"GetConnect support GET, POST, PUT, DELETE, dan method HTTP lainnya. Lengkap!"
-
-### Interceptors
-"Interceptors berguna untuk logging, add auth headers, atau handle errors secara global."
-
-### Automatic JSON Parsing
-"Response otomatis di-parse ke JSON. Tidak perlu manual jsonDecode!"
-
-### Demo
-"Mari kita fetch data dari API. Lihat betapa mudahnya dengan GetConnect!"
-
-### Error Handling
-"Handle errors dengan try-catch atau check response.statusCode. Simple!"
-
-### Closing
-"GetConnect membuat API calls jadi mudah! Next: Advanced APIs!"
-
----
-
-## 📹 Video 89 - GetX Other Advance APIs
-
-### Opening
-"Welcome back! Di video ini kita akan explore berbagai advanced APIs dari GetX."
-
-### GetPlatform
-"GetPlatform untuk detect platform: isAndroid, isIOS, isWeb, isDesktop. Sangat berguna!"
-
-### GetUtils
-"GetUtils punya banyak utility functions: validation, string manipulation, dan lainnya."
-
-### Get.context
-"Get.context untuk akses BuildContext tanpa pass context. Tapi gunakan dengan hati-hati!"
-
-### Get.width & Get.height
-"Get.width dan Get.height untuk akses screen size. Tidak perlu MediaQuery!"
-
-### Get.theme
-"Get.theme untuk akses current theme. Bisa ambil colors, textStyles, dll."
-
-### Demo
-"Mari kita coba berbagai advanced APIs ini. Lihat betapa powerful-nya GetX!"
-
-### When to Use
-"Gunakan advanced APIs untuk: platform-specific code, responsive design, atau theme-aware widgets."
-
-### Closing
-"GetX punya banyak fitur tersembunyi! Next: StateMixin untuk state management!"
-
----
-
-## 📹 Video 90 - GetX StateMixin
-
-### Opening
-"Halo! Di video ini kita belajar StateMixin. Cara elegant untuk manage loading, success, error, dan empty state!"
-
-### The Problem
-"Biasanya kita perlu banyak boolean: isLoading, hasError, isEmpty. Ribet dan error-prone!"
-
-### StateMixin Solution
-"StateMixin menyediakan 4 state: loading, success, error, empty. Semua dalam satu mixin!"
-
-### Implementation
-"Controller extends GetxController with StateMixin. Gunakan change() untuk update state."
-
-### obx() Method
-"Di view, gunakan obx() untuk handle semua state. Otomatis show loading, error, atau data!"
-
-### Demo
-"Lihat demo: load data (loading), show data (success), show error, dan show empty state."
-
-### Benefits
-"Keuntungan: code lebih clean, less boilerplate, dan consistent state handling."
-
-### Closing
-"StateMixin membuat state management lebih elegant! Next: GetUtils untuk validations!"
-
----
-
-## 📹 Video 91 - GetX GetUtils
-
-### Opening
-"Welcome back! Di video ini kita akan explore GetUtils. Kumpulan utility functions yang sangat berguna!"
-
-### Email Validation
-"GetUtils.isEmail() untuk validate email. Return true jika format email valid. Tidak perlu regex manual!"
-
-### Phone Validation
-"GetUtils.isPhoneNumber() untuk validate nomor telepon. Support berbagai format internasional."
-
-### URL Validation
-"GetUtils.isURL() untuk validate URL. Pastikan user input URL yang valid."
-
-### Numeric Check
-"GetUtils.isNum() untuk cek apakah string adalah angka. Berguna untuk form validation."
-
-### String Utilities
-"Ada juga capitalize(), capitalizeFirst(), removeAllWhitespace(), dan masih banyak lagi!"
-
-### Platform Detection
-"GetPlatform.isAndroid, isIOS, isWeb, isDesktop untuk detect platform. Sangat berguna!"
-
-### Demo
-"Mari kita coba berbagai validations: email, phone, URL, numeric. Semuanya built-in!"
-
-### Use Cases
-"Use case: form validation, input sanitization, platform-specific code, responsive design."
-
-### Closing
-"GetUtils menghemat banyak waktu! Next: Get Storage untuk local storage!"
-
----
-
-## 📹 Video 92 - GetX Get Storage
-
-### Opening
-"Halo semuanya! Di video ini kita akan belajar Get Storage. Local storage yang super cepat!"
-
-### Why Get Storage?
-"Get Storage lebih cepat dari SharedPreferences, tidak perlu async/await, dan sangat ringan!"
-
-### Installation
-"Install package get_storage, lalu initialize dengan GetStorage.init() di main()."
-
-### Write Data
-"Untuk save data: box.write('key', value). Support semua data types: String, int, bool, Map, List!"
-
-### Read Data
-"Untuk read data: box.read('key'). Bisa kasih default value jika key tidak ada."
-
-### Remove & Clear
-"box.remove('key') untuk hapus satu key. box.erase() untuk hapus semua data."
-
-### Listen to Changes
-"Bisa listen perubahan dengan box.listenKey() atau box.listen(). Real-time updates!"
-
-### Demo
-"Mari kita buat app dengan Get Storage: save name, counter, dan theme preference. Semua persistent!"
-
-### Use Cases
-"Use case: user preferences, cache data, offline mode, atau temporary storage."
-
-### Closing
-"Get Storage perfect untuk local storage! Next: Get CLI untuk code generation!"
-
----
-
-## 📹 Video 93 - GetX Get CLI
-
-### Opening
-"Welcome back! Di video ini kita akan belajar Get CLI. Tool untuk code generation dan productivity!"
-
-### What is Get CLI?
-"Get CLI adalah command line tool untuk generate code: pages, controllers, bindings, dan project structure."
-
-### Installation
-"Install dengan: dart pub global activate get_cli. Lalu verify dengan: get --version."
-
-### Create Project
-"get create project:my_app untuk create project baru dengan struktur GetX yang proper."
-
-### Generate Page
-"get create page:home untuk generate page lengkap dengan controller dan binding. Instant!"
-
-### Generate Controller
-"get create controller:user untuk generate controller saja. Atau view, provider, model."
-
-### Project Structure
-"Get CLI membuat struktur yang organized: app/modules, app/data, app/routes. Professional!"
-
-### Demo
-"Mari kita coba: create project, generate page, generate controller. Lihat betapa cepatnya!"
-
-### Benefits
-"Keuntungan: save time, consistent structure, less typos, dan follow best practices."
-
-### Closing
-"Get CLI membuat development lebih cepat! Next video: Get CLI Review!"
-
----
-
-## 📹 Video 94 - GetX Get CLI Review
-
-### Opening
-"Halo! Di video terakhir series ini, kita akan review Get CLI secara lengkap!"
-
-### Commands Overview
-"Mari kita review semua commands: create project, page, controller, view, provider, model."
-
-### Project Structure
-"Get CLI membuat struktur yang sangat organized. Semua file di tempat yang tepat!"
-
-### Best Practices
-"Get CLI enforce best practices: separation of concerns, proper naming, dan clean architecture."
-
-### Customization
-"Kita bisa customize template dan structure sesuai kebutuhan project."
-
-### Integration with GetX
-"Get CLI terintegrasi sempurna dengan GetX. Generate code yang langsung bisa dipakai!"
-
-### Productivity Boost
-"Dengan Get CLI, development jadi 10x lebih cepat. Tidak perlu create file manual!"
-
-### Tips & Tricks
-"Tips: gunakan get help untuk lihat semua commands. Gunakan get install untuk install packages."
-
-### Real Project Example
-"Mari kita lihat real project yang dibuat dengan Get CLI. Struktur yang clean dan professional!"
-
-### Series Recap
-"Kita sudah belajar 23 video tentang GetX: dari state management, navigation, dependency injection, sampai CLI tools!"
-
-### Final Thoughts
-"GetX adalah package yang sangat powerful dan complete. Perfect untuk aplikasi kecil sampai besar!"
-
-### Thank You
-"Terima kasih sudah mengikuti series ini sampai akhir! Semoga bermanfaat. Jangan lupa like, subscribe, dan share!"
-
-### Closing
-"Selamat coding dengan GetX! Sampai jumpa di series berikutnya. Happy coding!"
-
----
-
-## 📝 Notes for Video Production
-
-### General Tips
-- Gunakan screen recording dengan resolusi minimal 1080p
-- Tambahkan background music yang tidak mengganggu
-- Gunakan zoom in untuk highlight code penting
-- Tambahkan subtitle untuk accessibility
-- Durasi ideal: 10-15 menit per video
-
-### Code Highlighting
-- Highlight baris code yang sedang dijelaskan
-- Gunakan syntax highlighting yang jelas
-- Zoom in saat menjelaskan code detail
-- Gunakan pointer atau cursor untuk guide viewer
-
-### Demo Best Practices
-- Jalankan app di emulator atau device
-- Show console log untuk lifecycle dan workers
-- Demonstrate setiap fitur dengan jelas
-- Gunakan hot reload untuk show changes instantly
+## 🎬 Production Guidelines
+
+### Recording Setup
+- **Resolution:** 1920x1080 (1080p minimum)
+- **Frame Rate:** 60fps for smooth animations
+- **Audio:** Clear voice, minimal background noise
+- **Screen:** Clean desktop, hide personal info
+
+### Editing Tips
+- **Intro:** 5-10 seconds max
+- **Transitions:** Smooth, not distracting
+- **Zoom:** Highlight important code
+- **Annotations:** Use sparingly for key points
+- **Outro:** 10-15 seconds with next video preview
 
 ### Visual Elements
-- Tambahkan intro dan outro yang consistent
-- Gunakan lower third untuk show topic
-- Tambahkan annotations untuk tips penting
-- Gunakan transitions yang smooth
+- **Code Highlighting:** Use syntax highlighting
+- **Cursor:** Make visible and easy to follow
+- **Console:** Show relevant logs
+- **Diagrams:** Simple and clear
+- **Animations:** Explain concepts visually
 
 ### Audio Quality
-- Gunakan microphone yang bagus
-- Record di ruangan yang quiet
-- Edit audio untuk remove noise
-- Normalize volume level
+- **Microphone:** Good quality USB or XLR mic
+- **Environment:** Quiet room
+- **Post-processing:** Noise reduction, normalization
+- **Music:** Subtle background music (optional)
 
-### Engagement
-- Mulai dengan hook yang menarik
-- Ajukan pertanyaan untuk engage viewer
-- Gunakan analogi untuk explain konsep sulit
-- End dengan call-to-action (like, subscribe, comment)
+### Engagement Strategies
+- **Hook:** Start with interesting question/problem
+- **Pacing:** Not too fast, not too slow
+- **Examples:** Real-world use cases
+- **Interaction:** Ask viewers to comment
+- **CTA:** Like, subscribe, notification bell
+
+### Content Structure
+1. **Hook** (0-30s): Grab attention
+2. **Introduction** (30s-2m): What we'll learn
+3. **Theory** (2-5m): Explain concepts
+4. **Demo** (5-12m): Live coding/examples
+5. **Best Practices** (12-14m): Tips and tricks
+6. **Recap** (14-15m): Summary
+7. **CTA** (15-16m): Like, subscribe, next video
+
+### Thumbnail Design
+- **Text:** Large, readable (max 5 words)
+- **Colors:** High contrast, eye-catching
+- **Face:** Include if possible (increases CTR)
+- **Branding:** Consistent style across series
+- **Resolution:** 1280x720 minimum
+
+### Description Template
+```
+🎯 In this video, we learn [TOPIC]
+
+⏱️ Timestamps:
+00:00 - Introduction
+02:00 - [Section 1]
+05:00 - [Section 2]
+10:00 - Demo
+14:00 - Recap
+
+📚 Resources:
+- GitHub: [link]
+- Documentation: [link]
+- Previous Video: [link]
+- Next Video: [link]
+
+🔗 Connect:
+- Discord: [link]
+- Twitter: [link]
+
+#Flutter #GetX #StateManagement
+```
+
+### SEO Optimization
+- **Title:** Include "Flutter", "GetX", and topic
+- **Tags:** Relevant keywords (max 500 characters)
+- **Description:** Detailed with timestamps
+- **Cards:** Link to related videos
+- **End Screen:** Next video + subscribe
 
 ---
 
-## 🎬 Video Series Structure
-
-### Beginner Level (Videos 72-78)
-- State Management basics
-- Lifecycle management
-- Workers
-- Navigation
-- Dynamic URL
-
-### Intermediate Level (Videos 79-85)
-- UI Components (SnackBar, Dialog, BottomSheet)
-- Dependency Management
-- Bindings
-
-### Advanced Level (Videos 86-91)
-- Translations
-- Theme Management
-- GetConnect
-- Advanced APIs
-- StateMixin
-- GetUtils
-
-### Tools & Storage (Videos 92-94)
-- Get Storage
-- Get CLI
-- Get CLI Review
-
----
-
-## 📊 Video Metrics to Track
+## 📊 Series Metrics to Track
 
 ### Engagement Metrics
-- Watch time
-- Audience retention
-- Likes and comments
-- Shares
-- Subscribers gained
+- **Watch Time:** Average watch duration
+- **Retention:** Where viewers drop off
+- **CTR:** Click-through rate on thumbnails
+- **Likes/Dislikes:** Audience satisfaction
+- **Comments:** Engagement level
+- **Shares:** Viral potential
+
+### Growth Metrics
+- **Subscribers:** New subs per video
+- **Views:** Total and per video
+- **Traffic Sources:** Where viewers come from
+- **Demographics:** Age, location, device
+- **Playlist Performance:** Series completion rate
 
 ### Content Metrics
-- Most watched videos
-- Drop-off points
-- Replay sections
-- Click-through rate
+- **Most Watched:** Popular topics
+- **Least Watched:** Topics to improve
+- **Replay Sections:** Confusing parts
+- **Skip Sections:** Boring parts
+- **Search Terms:** How people find videos
 
 ### Improvement Areas
-- Videos with low retention
-- Confusing sections
-- Requests for clarification
-- Feature requests
+- **Low Retention:** Improve pacing/content
+- **Low CTR:** Better thumbnails/titles
+- **Few Comments:** Ask more questions
+- **Low Shares:** More shareable content
+- **Unsubscribes:** Content quality issues
 
 ---
 
-**End of Video Scripts - GetX State Management Series**
+## 🎓 Learning Outcomes
 
-*Total: 23 videos covering complete GetX framework*
-*From basics to advanced features*
-*Ready for production! 🎬*
+After completing this 23-video series, viewers will be able to:
+
+✅ Understand GetX state management completely
+✅ Build reactive UIs with Obx and GetBuilder
+✅ Optimize performance with Unique ID
+✅ Manage lifecycle properly
+✅ Use Workers for reactive programming
+✅ Navigate without BuildContext
+✅ Handle dynamic URLs and deep linking
+✅ Create beautiful UI components
+✅ Manage dependencies efficiently
+✅ Organize code with Bindings
+✅ Implement multi-language support
+✅ Switch themes dynamically
+✅ Make HTTP requests with GetConnect
+✅ Use utility functions
+✅ Manage state with StateMixin
+✅ Store data locally
+✅ Generate code with Get CLI
+✅ Build production-ready Flutter apps
+
+---
+
+**Total Series Duration:** ~5-6 hours  
+**Skill Level:** Beginner to Advanced  
+**Prerequisites:** Basic Flutter knowledge  
+**Target Audience:** Flutter developers wanting to master GetX
+
+**End of Video Scripts - Ready for Production! 🎬**
